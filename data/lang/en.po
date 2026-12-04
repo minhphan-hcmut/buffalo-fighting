@@ -1049,5 +1049,8 @@ msgstr "Bamboo fence: AbhaySiddhartha · Procedural Bamboo Fence (blendswap.com)
 msgid "Âm thanh"
 msgstr "Audio"
 
-msgid "Nhạc lễ hội, lời loa và tiếng động: tạo bằng công cụ AI"
-msgstr "Festival music, announcer voice and sound effects: made with AI tools"
+msgid "Nhạc lễ hội, lời loa và tiếng động: tạo bằng AI (Claude)"
+msgstr "Festival music, announcer voice and sound effects: made with AI (Claude)"
+
+msgid "Trần Hồ Hải Minh"
+msgstr "Trần Hồ Hải Minh"

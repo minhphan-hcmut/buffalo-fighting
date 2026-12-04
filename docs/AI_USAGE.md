@@ -8,6 +8,7 @@ cho code, văn bản và asset của *Chọi trâu: Đấu trường lễ hội*
 | Công cụ | Dùng vào việc gì | Ai điều khiển |
 |---|---|---|
 | Claude Code (Anthropic) | Đọc GDD, lập kế hoạch, viết và review code GDScript, viết test headless, sửa lỗi, viết tài liệu kỹ thuật (`docs/ARCHITECTURE.md`, README), soạn spec giao việc cho Codex | Thành viên nhóm ra yêu cầu và duyệt từng đợt |
+| Claude (Anthropic) | Tạo ảnh tham khảo trâu (`references/`) và toàn bộ gói âm thanh lễ hội (`assets/audio/`, 20 file) | Thành viên nhóm |
 | OpenAI Codex (qua Orca) | Làm các phần việc có phạm vi rõ theo spec: tính năng UI/cài đặt, VFX, tối ưu hiệu năng, test, chụp ảnh kiểm tra | Claude Code giao spec; nhóm duyệt kết quả |
 | Blender MCP | Dựng/chỉnh model low-poly bằng script Python trong Blender (`tools/build_*.py`, `polish_*`, `restyle_*`) | Thành viên nhóm |
 | Godot MCP | Thao tác editor/scene, chạy và chụp màn hình game khi kiểm tra | Thành viên nhóm |
@@ -28,14 +29,14 @@ cho code, văn bản và asset của *Chọi trâu: Đấu trường lễ hội*
 - **Tài liệu**: GDD do nhóm viết; `docs/ARCHITECTURE.md`, README, `HUONG_DAN_CHAY.md`, `docs/CHANGELOG_GDD.md`,
   `design/game-brief.md` và file này do AI soạn từ code, nhóm duyệt.
 - **Gói âm thanh lễ hội (20 file trong `assets/audio/`)**: nhạc lễ hội, nhạc thắng/thua, lời loa tiếng Việt,
-  tiếng cổ vũ, cồng, trống, tiếng trâu, tiếng nút menu, tiếng rào: **toàn bộ do AI tạo**, nhóm chọn và chỉnh âm lượng.
+  tiếng cổ vũ, cồng, trống, tiếng trâu, tiếng nút menu, tiếng rào: **toàn bộ do Claude tạo**, nhóm chọn và chỉnh âm lượng.
 - **Âm thanh tự tổng hợp** (`tools/gen_combat_sfx.py`): tạo bằng code, không dùng mô hình sinh âm thanh.
 
 ## 3. Asset
 
 Nguồn và giấy phép của từng asset ghi ở `docs/ASSET_CREDITS.csv` (cột `ai_generated`).
-Asset CC0 (Kenney, Quaternius, Poly Haven) không do AI tạo. Ngoài các công cụ ở mục 1, nhóm dùng thêm công cụ AI
-tạo âm thanh (xem dưới).
+Asset CC0 (Kenney, Quaternius, Poly Haven) không do AI tạo. Ngoài các công cụ ở mục 1, nhóm không dùng
+thêm công cụ AI nào khác.
 
 - Model trâu HERO `assets/characters/buffalo_hero/` (nguồn `assets/blender/ancient_east_water_buffalo_HERO.blend`):
   tải từ [3dmodelhub.io](https://3dmodelhub.io/models/ancient_east_water_buffalo/) (JadeRealms, "Slate Water Buffalo"),
