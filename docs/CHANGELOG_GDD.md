@@ -1,35 +1,45 @@
 # Changelog GDD
 
+## v0.7.5 — 04/12/2026 (sau playtest 24/11)
+
+Playtest với 5 người ngoài nhóm trên bản 1.0.0 (chi tiết: `docs/QA_Playtest_Report.md`). Không đổi luật hay số liệu:
+
+- **Độ khó vòng 2:** giữ nguyên. **Lý do:** vòng 2 là bậc khó đầu tiên, buộc người chơi học quản lý sức và né bùn; người mới có Sân tập.
+- **Đánh trượt không mở phản công rõ:** giữ nguyên. **Lý do:** phản công rõ ràng dành cho gạt sừng (xem v0.7.3).
+- **Bảng xếp hạng online:** không làm. **Lý do:** thuộc mục OUT của GDD §6.3.
+- **README:** thêm mục *Chơi ngay* với luật ngắn và gợi ý vào Sân tập trước. **Lý do:** 2/5 người chơi phải hỏi luật.
+- Đề xuất chuyển DEC-08 (CLASH) sang Accepted: 5/5 người chơi thấy CLASH buộc đọc đối thủ.
+
 ## v0.7.4 — 22/11/2026 (bản 1.0.0)
 
 Bổ sung ngoài GDD v0.7, đều không đổi luật chơi hay payload LAN:
 
-- **Đổi phím:** 8 hành động đổi được ở Cài đặt → Điều khiển (bàn phím hoặc nút chuột), gán trùng thì đổi chỗ; `Esc`, `F12` cố định. Gợi ý phím ở HUD, Cách chơi, Sân tập đọc phím đang gán.
-- **Tiếng Anh:** toàn bộ chữ trong game (kể cả Phần Lễ, thẻ văn hóa, Sân tập) có bản tiếng Anh; tiếng Việt mặc định. Tên riêng (Chọi trâu, Đồ Sơn, ông trâu, tên giáp) giữ tiếng Việt, kèm giải thích.
-- **Màn THỰC HIỆN** (tiếng Anh: CREDITS) và nhãn phiên bản 1.0.0 ở menu.
-- **Màn chờ "ĐANG VÀO SÂN"** khi vào trận, thay màn đen.
-- **Giao diện:** bảng kết quả ôm theo nội dung; chữ đếm ngược đặt cao hơn, không đè thanh khí thế; nền tạm dừng nâu ấm.
-- **Chuyển động trâu:** thêm cổ và hông vào bộ xương dựng lúc chạy. Cổ nhìn đối thủ, đi trước khi rẽ, cúi trước khi húc, lắc khi choáng; hông trễ khi rẽ nên thân cong; lò xo có độ nảy. Chỉ là trình bày.
-- **Hiệu năng:** hiệu ứng va chạm dùng lại đèn và biên dịch shader trước dưới màn che; khung tệ nhất trên card tích hợp (Cao) 320 → 36 ms.
+- **Đổi phím:** 8 hành động đổi được ở Cài đặt → Điều khiển (bàn phím hoặc nút chuột), gán trùng thì đổi chỗ; `Esc`, `F12` cố định. Gợi ý phím ở HUD, Cách chơi, Sân tập đọc phím đang gán. **Lý do:** chuẩn tối thiểu của game PC; người dùng bàn phím khác bố cục hoặc thuận tay trái tự chỉnh được.
+- **Tiếng Anh:** toàn bộ chữ trong game (kể cả Phần Lễ, thẻ văn hóa, Sân tập) có bản tiếng Anh; tiếng Việt mặc định. Tên riêng (Chọi trâu, Đồ Sơn, ông trâu, tên giáp) giữ tiếng Việt, kèm giải thích. **Lý do:** game được chia sẻ công khai (GitHub, itch.io), người không đọc tiếng Việt vẫn hiểu luật và phần văn hóa.
+- **Màn THỰC HIỆN** (tiếng Anh: CREDITS) và nhãn phiên bản 1.0.0 ở menu. **Lý do:** quy định môn học bắt buộc ghi nguồn mọi asset bên ngoài; ghi ngay trong game để người chơi thấy, không chỉ trong tài liệu.
+- **Màn chờ "ĐANG VÀO SÂN"** khi vào trận, thay màn đen. **Lý do:** lần đầu vào trận card đồ họa biên dịch shader vài giây; màn đen làm người chơi tưởng game bị treo.
+- **Giao diện:** bảng kết quả ôm theo nội dung; chữ đếm ngược đặt cao hơn, không đè thanh khí thế; nền tạm dừng nâu ấm. **Lý do:** sửa lỗi hiển thị (chữ đếm ngược đè thanh khí thế, bảng kết quả thừa khoảng trống).
+- **Chuyển động trâu:** thêm cổ và hông vào bộ xương dựng lúc chạy. Cổ nhìn đối thủ, đi trước khi rẽ, cúi trước khi húc, lắc khi choáng; hông trễ khi rẽ nên thân cong; lò xo có độ nảy. Chỉ là trình bày. **Lý do:** trâu xoay như một khối cứng, thiếu cảm giác con vật sống; cổ và hông làm hướng đi và đòn húc dễ đọc hơn.
+- **Hiệu năng:** hiệu ứng va chạm dùng lại đèn và biên dịch shader trước dưới màn che; khung tệ nhất trên card tích hợp (Cao) 320 → 36 ms. **Lý do:** khung hình giật tới 320 ms mỗi lần va chạm trên máy card tích hợp, vi phạm mục tiêu 60 FPS của GDD §6.7.
 
 ## v0.7.3 — 22/11/2026
 
 Ghi lại các thay đổi đã có trong game từ 13/11 tới bản nộp; PDF gốc v0.7 chưa sửa theo.
 
-- **Gạt sừng (thêm, ngoài GDD v0.7):** phím `G`. Cửa sổ gạt 0,15 s, cung trước 60°, tốn 10 STAMINA, hồi 0,8 s; gạt hụt chậm 0,45 s. Gạt trúng HORN làm bên đánh STUNNED 0,5 s, trúng DASH 0,7 s và bị đẩy lùi. Ngay sau đó có 0,5 s phản đòn: HORN khởi động 0,08 s, sát thương × 1,3. Số ở `parry_*`, `counter_*` trong `data/balance.json`.
-- **Chế độ chơi:** Solo có Mùa hội 5 vòng (L01 Vòng loại → L05 Chung kết, `data/levels.json`) kèm Phần Lễ; thêm Đấu tự do (chọn thẳng một vòng) và Sân tập (5 bài, Sức vô hạn, không thua). AI bài tập nghỉ 0,8 s sau khi bị gạt choáng (`post_stun_rest_s` trong `data/ai_profiles.json`) để người tập thấy rõ choáng.
-- **Màn phụ:** Cách chơi (4 tab, demo từng đòn dùng VFX thật), Sổ tay lễ hội (thẻ văn hóa đã mở), Cài đặt 5 tab (âm thanh, điều khiển, camera, đồ họa, hiệu ứng) dùng chung ở menu và pause, lưu giữa các lần chạy; tự tạm dừng khi game mất focus (tắt được).
-- **Kết trận:** trâu đứng yên rồi mới hiện kết quả; người dắt dẫn trâu thua ra cổng; màn kết quả có bảng chỉ số hai cột và lý do thắng (FLEE/TIME/LOT).
-- **LAN:** phòng chờ ghi địa chỉ IPv4 của máy tạo phòng để máy kia nhập; đấu lại (ĐẤU LẠI) không cần tạo phòng mới; camera kết quả quay về trâu thắng; HUD hiện ping (đổi màu cảnh báo khi trễ cao). Đã thử 9 trận ở 3 mức mạng giả lập (`tools/lan_netem_proxy.py`), thay cho REQ-N05 (trễ 50 ms phía host); chưa thử trên hai máy thật.
+- **Gạt sừng (thêm, ngoài GDD v0.7):** phím `G`. Cửa sổ gạt 0,15 s, cung trước 60°, tốn 10 STAMINA, hồi 0,8 s; gạt hụt chậm 0,45 s. Gạt trúng HORN làm bên đánh STUNNED 0,5 s, trúng DASH 0,7 s và bị đẩy lùi. Ngay sau đó có 0,5 s phản đòn: HORN khởi động 0,08 s, sát thương × 1,3. Số ở `parry_*`, `counter_*` trong `data/balance.json`. **Lý do:** GDD chỉ có GHÌM là phòng thủ thụ động, giao tranh dễ thành đổi đòn qua lại. Gạt sừng là đường phản công chủ động, cần đọc đúng thời điểm, nên thưởng kỹ năng và đúng pillar P1 (giao tranh phụ thuộc góc và thời điểm). Vì vậy đánh trượt chỉ chịu hồi chiêu thường, cơ hội phản công rõ ràng dành cho gạt sừng (xem báo cáo playtest, vấn đề #5).
+- **Chế độ chơi:** Solo có Mùa hội 5 vòng (L01 Vòng loại → L05 Chung kết, `data/levels.json`) kèm Phần Lễ; thêm Đấu tự do (chọn thẳng một vòng) và Sân tập (5 bài, Sức vô hạn, không thua). AI bài tập nghỉ 0,8 s sau khi bị gạt choáng (`post_stun_rest_s` trong `data/ai_profiles.json`) để người tập thấy rõ choáng. **Lý do:** với ba trận, độ khó nhảy gắt từ EASY lên HARD và một mùa hội kết thúc quá nhanh. Năm vòng (vẫn dùng ba profile AI) làm độ khó tăng đều hơn và đủ chỗ đặt Phần Lễ giữa các vòng, gần với mùa hội thật. Đấu tự do để chơi lại một vòng mà không phải đi từ đầu; Sân tập vì tutorial ngữ cảnh trong trận không đủ để luyện gạt sừng và khóa sừng.
+- **Màn phụ:** Cách chơi (4 tab, demo từng đòn dùng VFX thật), Sổ tay lễ hội (thẻ văn hóa đã mở), Cài đặt 5 tab (âm thanh, điều khiển, camera, đồ họa, hiệu ứng) dùng chung ở menu và pause, lưu giữa các lần chạy; tự tạm dừng khi game mất focus (tắt được). **Lý do:** mở rộng mục MUST "tutorial, pause, settings" của GDD §6.3 để người mới hiểu từng đòn trước khi vào trận; tự tạm dừng khi mất focus để không thua oan khi chuyển cửa sổ.
+- **Kết trận:** trâu đứng yên rồi mới hiện kết quả; người dắt dẫn trâu thua ra cổng; màn kết quả có bảng chỉ số hai cột và lý do thắng (FLEE/TIME/LOT). **Lý do:** kết quả hiện ngay khi trâu còn chạy làm người chơi không thấy kết cục; người dắt dẫn trâu thua ra cổng đúng nghi thức lễ hội (GDD §4.6).
+- **LAN:** phòng chờ ghi địa chỉ IPv4 của máy tạo phòng để máy kia nhập; đấu lại (ĐẤU LẠI) không cần tạo phòng mới; camera kết quả quay về trâu thắng; HUD hiện ping (đổi màu cảnh báo khi trễ cao). Đã thử 9 trận ở 3 mức mạng giả lập (`tools/lan_netem_proxy.py`), thay cho REQ-N05 (trễ 50 ms phía host); chưa thử trên hai máy thật. **Lý do:** REQ-N05 là SHOULD; thêm độ trễ nhân tạo cho host khi chưa đo được độ trễ thật thì chỉ làm host chơi kém đi. Nhóm đo trực tiếp trên mạng giả lập trước để biết có cần bù trễ hay không; phòng chờ ghi IPv4 và nút ĐẤU LẠI để vào trận LAN nhanh hơn.
 - **Cân bằng:** mô phỏng 6020 trận AI đấu AI (`tools/balance_sim.gd`). Đề xuất `dash_cost` 28→32, `dash_damage` 14→12 cải thiện ít nên **chưa áp**; `data/balance.json` giữ nguyên.
-- **Giao diện:** ba tầng nút (chính/phụ/chữ) thống nhất mọi màn, menu chính dạng danh sách; HUD tách thành các presenter (`hud_training.gd`, `hud_tutorial.gd`, `lan_result_view.gd`), không đổi hành vi.
+- **Giao diện:** ba tầng nút (chính/phụ/chữ) thống nhất mọi màn, menu chính dạng danh sách; HUD tách thành các presenter (`hud_training.gd`, `hud_tutorial.gd`, `lan_result_view.gd`), không đổi hành vi. **Lý do:** mỗi màn trước đây dùng kiểu nút khác nhau, khó nhận ra nút chính; tách HUD để từng phần test riêng được.
 
 ## v0.7.2 — 13/11/2026
 
-- Bảng 17: làm 3 màn Phần Lễ SHOULD (rước nước trước L01, các giáp đưa trâu vào hội trước L02, trống khai hội và múa cờ trên sới trước L03). Mỗi màn hiện một lần mỗi mùa hội, bỏ qua bằng một phím. Chữ ở `data/ceremony.json`, cảnh ở `scripts/core/ceremony_diorama.gd`.
-- Thẻ văn hóa (SHOULD): 5 thẻ 73–77 chữ, có nguồn [B1]–[B15], mở một thẻ chưa xem sau mỗi trận Solo; thắng chung kết ưu tiên thẻ di sản. Nội dung `data/culture_cards.json` chờ người dùng/giảng viên duyệt.
-- Mục 2.6 và 4.6: hai người dắt đứng ở đầu trâu lúc COUNTDOWN rồi đi ra cổng trước hiệu lệnh (`scripts/core/release_handlers.gd`). Mục 2.5: trâu thắng chào khán giả trong tiếng trống hội. Phụ lục D bỏ ghi "chưa làm".
-- Trâu dùng da trâu thật có sẵn trong model (`Buffalo.use_natural_skin()`), bỏ da bạc/crôm trình diễn.
+- Bảng 17: làm 3 màn Phần Lễ SHOULD (rước nước trước L01, các giáp đưa trâu vào hội trước L02, trống khai hội và múa cờ trên sới trước L03). Mỗi màn hiện một lần mỗi mùa hội, bỏ qua bằng một phím. Chữ ở `data/ceremony.json`, cảnh ở `scripts/core/ceremony_diorama.gd`. **Lý do:** các mục MUST đã xong trước hạn, còn thời gian làm SHOULD.
+- Thẻ văn hóa (SHOULD): 5 thẻ 73–77 chữ, có nguồn [B1]–[B15], mở một thẻ chưa xem sau mỗi trận Solo; thắng chung kết ưu tiên thẻ di sản. Nội dung `data/culture_cards.json` chờ người dùng/giảng viên duyệt. **Lý do:** như trên; tăng phần giới thiệu văn hóa, đúng pillar thứ ba của GDD.
+- Mục 2.6 và 4.6: hai người dắt đứng ở đầu trâu lúc COUNTDOWN rồi đi ra cổng trước hiệu lệnh (`scripts/core/release_handlers.gd`). Mục 2.5: trâu thắng chào khán giả trong tiếng trống hội. Phụ lục D bỏ ghi "chưa làm". **Lý do:** hiện thực nghi thức dắt trâu và chào khán giả mà GDD mô tả.
+- Trâu dùng da trâu thật có sẵn trong model (`Buffalo.use_natural_skin()`), bỏ da bạc/crôm trình diễn. **Lý do:** da bạc/crôm lệch phong cách lễ hội dân gian của GDD.
 
 ## v0.7.1 — 13/11/2026
 
