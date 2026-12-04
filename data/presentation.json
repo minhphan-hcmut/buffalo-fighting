@@ -667,6 +667,7 @@
   "lan_ping_timeout_s": 5.0,
   "lan_ping_smoothing_alpha": 0.25,
   "lan_ping_warning_ms": 120,
+  "lan_input_stale_timeout_s": 0.25,
   "hud_ping_font_size": 14,
   "hud_ping_margin_px": 16,
   "hud_ping_width_px": 150,
