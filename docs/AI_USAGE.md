@@ -3,18 +3,16 @@
 Theo GDD v0.7 §6.7 và quy định môn học, file này khai báo mọi chỗ nhóm dùng công cụ AI
 cho code, văn bản và asset của *Chọi trâu: Đấu trường lễ hội*.
 
-> Các dòng có **[NHÓM ĐIỀN]** là thông tin chỉ nhóm biết; cần điền trước khi nộp.
-
 ## 1. Công cụ đã dùng
 
 | Công cụ | Dùng vào việc gì | Ai điều khiển |
 |---|---|---|
 | Claude Code (Anthropic) | Đọc GDD, lập kế hoạch, viết và review code GDScript, viết test headless, sửa lỗi, viết tài liệu kỹ thuật (`docs/ARCHITECTURE.md`, README), soạn spec giao việc cho Codex | Thành viên nhóm ra yêu cầu và duyệt từng đợt |
+| Claude (Anthropic) | Tạo ảnh tham khảo trâu (`references/`) và toàn bộ gói âm thanh lễ hội (`assets/audio/`, 20 file) | Thành viên nhóm |
 | OpenAI Codex (qua Orca) | Làm các phần việc có phạm vi rõ theo spec: tính năng UI/cài đặt, VFX, tối ưu hiệu năng, test, chụp ảnh kiểm tra | Claude Code giao spec; nhóm duyệt kết quả |
 | Blender MCP | Dựng/chỉnh model low-poly bằng script Python trong Blender (`tools/build_*.py`, `polish_*`, `restyle_*`) | Thành viên nhóm |
 | Godot MCP | Thao tác editor/scene, chạy và chụp màn hình game khi kiểm tra | Thành viên nhóm |
 | Orca | Điều phối: mở worker Codex, chuyển spec/báo cáo, theo dõi quota | Claude Code, nhóm giám sát |
-| **[NHÓM ĐIỀN]** công cụ khác (ví dụ ChatGPT, công cụ tạo ảnh/3D) | | |
 
 ## 2. Phần nào có AI tham gia
 
@@ -30,16 +28,24 @@ cho code, văn bản và asset của *Chọi trâu: Đấu trường lễ hội*
 - **Ảnh màn chờ** `assets/ui/loading_arena.jpg`: chụp từ chính game, không do mô hình sinh ảnh tạo.
 - **Tài liệu**: GDD do nhóm viết; `docs/ARCHITECTURE.md`, README, `HUONG_DAN_CHAY.md`, `docs/CHANGELOG_GDD.md`,
   `design/game-brief.md` và file này do AI soạn từ code, nhóm duyệt.
+- **Gói âm thanh lễ hội (20 file trong `assets/audio/`)**: nhạc lễ hội, nhạc thắng/thua, lời loa tiếng Việt,
+  tiếng cổ vũ, cồng, trống, tiếng trâu, tiếng nút menu, tiếng rào: **toàn bộ do Claude tạo**, nhóm chọn và chỉnh âm lượng.
 - **Âm thanh tự tổng hợp** (`tools/gen_combat_sfx.py`): tạo bằng code, không dùng mô hình sinh âm thanh.
 
 ## 3. Asset
 
 Nguồn và giấy phép của từng asset ghi ở `docs/ASSET_CREDITS.csv` (cột `ai_generated`).
-Asset bên ngoài đều là CC0 (Kenney, Quaternius, Poly Haven), không do AI tạo.
+Asset CC0 (Kenney, Quaternius, Poly Haven) không do AI tạo. Ngoài các công cụ ở mục 1, nhóm không dùng
+thêm công cụ AI nào khác.
 
 - Model trâu HERO `assets/characters/buffalo_hero/` (nguồn `assets/blender/ancient_east_water_buffalo_HERO.blend`):
-  **[NHÓM ĐIỀN]** nguồn gốc, có dùng công cụ AI tạo 3D/texture không. Đồng thời thêm dòng vào `ASSET_CREDITS.csv`.
-- Ảnh tham khảo `references/vietnamese_buffalo_concept.png`: **[NHÓM ĐIỀN]** ảnh chụp/vẽ tay hay do AI tạo.
+  tải từ [3dmodelhub.io](https://3dmodelhub.io/models/ancient_east_water_buffalo/) (JadeRealms, "Slate Water Buffalo"),
+  lưới gốc CC0 của Lyndon Daniels. Nhóm không tự tạo model này bằng AI, nhưng trang nguồn ghi rằng asset của họ
+  làm theo quy trình **có AI hỗ trợ**. Nhóm chỉ tối ưu, đổi khăn giáp và dựng bộ xương lúc chạy bằng code.
+- Ảnh tham khảo `references/vietnamese_buffalo_concept.png` (và các ảnh cắt trong `references/processed/`):
+  **do Claude tạo**. Chỉ dùng làm tham khảo hình dáng trâu, không đóng gói vào game.
+- Hàng rào tre `assets/environment/bamboo_fence.glb`: tải từ [Blend Swap #30779](https://blendswap.com/blend/30779)
+  (AbhaySiddhartha, CC0), không do AI tạo.
 - Model trâu cũ `assets/characters/buffalo/` (không còn dùng trong game): dựng bằng script Blender qua Blender MCP.
 
 ## 4. Nhóm kiểm soát kết quả AI thế nào

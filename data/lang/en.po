@@ -1033,3 +1033,24 @@ msgstr "In Đồ Sơn a fighting buffalo is never called a mere animal: it is ho
 
 msgid "↑ ↓ Chọn đòn\n← → Đổi tab"
 msgstr "↑ ↓ Choose move\n← → Switch tab"
+
+msgid "Thảm cỏ: Amal Kumar · Poly Haven (Sparse Grass)"
+msgstr "Grass: Amal Kumar · Poly Haven (Sparse Grass)"
+
+msgid "Mô hình trâu"
+msgstr "Buffalo model"
+
+msgid "Ông trâu: JadeRealms · Slate Water Buffalo (3dmodelhub.io), lưới gốc CC0 của Lyndon Daniels"
+msgstr "Buffalo: JadeRealms · Slate Water Buffalo (3dmodelhub.io), CC0 base mesh by Lyndon Daniels"
+
+msgid "Hàng rào tre: AbhaySiddhartha · Procedural Bamboo Fence (blendswap.com)"
+msgstr "Bamboo fence: AbhaySiddhartha · Procedural Bamboo Fence (blendswap.com)"
+
+msgid "Âm thanh"
+msgstr "Audio"
+
+msgid "Nhạc lễ hội, lời loa và tiếng động: tạo bằng AI (Claude)"
+msgstr "Festival music, announcer voice and sound effects: made with AI (Claude)"
+
+msgid "Trần Hồ Hải Minh"
+msgstr "Trần Hồ Hải Minh"
