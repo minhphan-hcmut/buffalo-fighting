@@ -30,6 +30,21 @@ func run() -> void:
 		check(not last_pause_request, "host pause request is not offered to the host itself")
 		manager.answer_pause(true)
 		check(not last_pause_state, "host cannot approve its own pause request")
+		var input_frames: Array[Dictionary] = []
+		manager.input_received.connect(func(_slot: int, payload: Dictionary) -> void:
+			input_frames.append(payload.duplicate())
+		)
+		manager._client_peer_id = 2
+		manager._remote_frame = manager._neutral_input()
+		manager._remote_frame["move_x"] = 1.0
+		manager._last_remote_input_msec = Time.get_ticks_msec()
+		manager._physics_process(0.0)
+		check(input_frames.size() == 1 and input_frames[0].move_x == 1.0, "fresh client movement reaches the host")
+		var timeout_msec := int(GameBalance.get_number("lan_input_stale_timeout_s") * 1000.0)
+		manager._remote_frame["move_x"] = -1.0
+		manager._last_remote_input_msec = Time.get_ticks_msec() - timeout_msec - 1
+		manager._physics_process(0.0)
+		check(input_frames.size() == 2 and input_frames[1].move_x == 0.0 and not input_frames[1].guard, "interrupted client input goes neutral after its timeout")
 		manager.leave()
 		check(not manager.is_host and not manager.connected, "leave closes host state")
 	print("NETWORK TEST FAILURES: ", failures)

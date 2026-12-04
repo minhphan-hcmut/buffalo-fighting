@@ -30,6 +30,7 @@ var _connection_deadline := 0.0
 var _movement_sequence := 0
 var _action_sequence := 0
 var _remote_frame: Dictionary = {}
+var _last_remote_input_msec := 0
 var _pending_pause_state := true
 ## Peer id (1 = host) that asked for the pending pause change; 0 when none.
 var _pending_requester := 0
@@ -108,6 +109,9 @@ func _reset_ping() -> void:
 func _physics_process(_delta: float) -> void:
 	if not is_host or _client_peer_id == 0 or _remote_frame.is_empty():
 		return
+	var timeout_msec := int(GameBalance.get_number("lan_input_stale_timeout_s") * 1000.0)
+	if _last_remote_input_msec == 0 or Time.get_ticks_msec() - _last_remote_input_msec > timeout_msec:
+		_remote_frame = _neutral_input()
 	input_received.emit(CLIENT_SLOT, _remote_frame.duplicate())
 	for action_name in ["horn", "dash", "parry", "guard_pressed", "hook", "release"]:
 		_remote_frame[action_name] = false
@@ -182,6 +186,7 @@ func leave() -> void:
 	_client_peer_id = 0
 	_movement_sequence = 0
 	_action_sequence = 0
+	_last_remote_input_msec = 0
 	last_input_seq.clear()
 	last_action_seq.clear()
 	_remote_frame.clear()
@@ -256,6 +261,7 @@ func _on_peer_connected(peer_id: int) -> void:
 	last_input_seq.erase(peer_id)
 	last_action_seq.erase(peer_id)
 	_remote_frame = _neutral_input()
+	_last_remote_input_msec = 0
 	status_changed.emit("Đã kết nối người chơi · phòng đầy")
 	lobby_ready.emit()
 
@@ -283,6 +289,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	last_action_seq.erase(peer_id)
 	_client_peer_id = 0
 	_remote_frame.clear()
+	_last_remote_input_msec = 0
 	pause_state_changed.emit(false)
 	status_changed.emit("Đối phương đã ngắt kết nối")
 	connection_lost.emit()
@@ -394,6 +401,7 @@ func submit_input(payload: Dictionary) -> void:
 	_remote_frame["camera_yaw"] = float(payload.get("camera_yaw", 0.0))
 	_remote_frame["guard"] = bool(payload.get("guard", false))
 	_remote_frame["seq"] = sequence
+	_last_remote_input_msec = Time.get_ticks_msec()
 
 
 @rpc("any_peer", "call_remote", "reliable", 0)
@@ -406,6 +414,7 @@ func submit_action(sequence: int, actions: Dictionary, epoch: int = 0) -> void:
 	if not _accept_sequence(last_action_seq, sender, sequence):
 		return
 	last_action_seq[sender] = sequence
+	_last_remote_input_msec = Time.get_ticks_msec()
 
 	for action_name in ["horn", "dash", "parry", "guard_pressed", "hook", "release"]:
 		_remote_frame[action_name] = (
@@ -487,5 +496,6 @@ func submit_rematch(epoch: int) -> void:
 func begin_rematch(epoch: int) -> void:
 	match_epoch = epoch
 	_remote_frame = _neutral_input()
+	_last_remote_input_msec = 0
 	_match_paused = false
 	_pending_requester = 0
