@@ -41,6 +41,7 @@ func _ready() -> void:
 		var button := Button.new()
 		button.theme_type_variation = &"QuietButton"
 		button.text = title
+		button.add_theme_font_size_override("font_size", GameBalance.get_int("ui_howto_tab_font_size"))
 		button.toggle_mode = true
 		button.button_group = group
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -79,6 +80,7 @@ func _ready() -> void:
 	back.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	back.custom_minimum_size = Vector2(GameBalance.get_number("ui_howto_back_width"), GameBalance.get_number("ui_howto_back_height"))
 	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	back.add_theme_font_size_override("font_size", GameBalance.get_int("ui_howto_back_font_size"))
 	back.pressed.connect(close)
 	content.add_child(back)
 	select_tab(0)

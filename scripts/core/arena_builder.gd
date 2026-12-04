@@ -176,11 +176,11 @@ static func _add_bamboo_panel(body: Node3D, length: float) -> void:
 
 # Wet mud with a broken, fading rim and glossy puddles (assets/shaders/mud_patch.gdshader),
 # so it reads as slower ground at a glance without looking pasted on.
-static func _mud_material(radius_fraction: float, seed: float, size_m: float) -> ShaderMaterial:
+static func _mud_material(radius_fraction: float, noise_seed: float, size_m: float) -> ShaderMaterial:
 	var mud := ShaderMaterial.new()
 	mud.shader = MUD_SHADER
 	mud.set_shader_parameter("radius_fraction", radius_fraction)
-	mud.set_shader_parameter("seed", seed)
+	mud.set_shader_parameter("seed", noise_seed)
 	mud.set_shader_parameter("mud_albedo", MUD_ALBEDO)
 	mud.set_shader_parameter("mud_normal", MUD_NORMAL)
 	mud.set_shader_parameter("mud_arm", MUD_ARM)

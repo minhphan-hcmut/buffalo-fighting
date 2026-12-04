@@ -329,27 +329,27 @@ static func _build_trees(root: Node3D) -> void:
 	var ring_rng := RandomNumberGenerator.new()
 	ring_rng.seed = CROWD_SEED + 1
 	for band_index in bands.size():
-		var rng := ring_rng
+		var band_rng := ring_rng
 		if band_index > 0:
-			rng = RandomNumberGenerator.new()
-			rng.seed = CROWD_SEED + 1 + band_index
+			band_rng = RandomNumberGenerator.new()
+			band_rng.seed = CROWD_SEED + 1 + band_index
 		var count: int = bands[band_index][0]
 		for index in count:
-			var angle := TAU * (index + rng.randf_range(-0.3, 0.3)) / count
-			var at := ring(angle, behind_stands + rng.randf_range(bands[band_index][1], bands[band_index][2]))
+			var angle := TAU * (index + band_rng.randf_range(-0.3, 0.3)) / count
+			var at := ring(angle, behind_stands + band_rng.randf_range(bands[band_index][1], bands[band_index][2]))
 			if absf(at.z) < GATE_CLEARANCE + 1.0 and absf(at.x) > 10.0:
 				continue
-			if rng.randf() < PALM_SHARE:
-				var palm_scale := rng.randf_range(5.0, 6.5)
-				palms[rng.randi() % PALM_MODELS.size()].append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * palm_scale), at))
+			if band_rng.randf() < PALM_SHARE:
+				var palm_scale := band_rng.randf_range(5.0, 6.5)
+				palms[band_rng.randi() % PALM_MODELS.size()].append(Transform3D(Basis(Vector3.UP, band_rng.randf() * TAU).scaled(Vector3.ONE * palm_scale), at))
 				continue
-			var height := rng.randf_range(2.4, 3.6)
+			var height := band_rng.randf_range(2.4, 3.6)
 			trunks.append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.28, height, 0.28)), at + Vector3.UP * height * 0.5))
 			trunk_colors.append(WOOD_DARK)
 			for blob in 2:
-				var size := rng.randf_range(1.6, 2.4) * (1.0 - blob * 0.3)
-				crowns.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * size), at + Vector3(rng.randf_range(-0.4, 0.4), height + size * 0.35 + blob * 0.9, rng.randf_range(-0.4, 0.4))))
-				crown_colors.append(LEAF if rng.randf() < 0.6 else LEAF_DARK)
+				var size := band_rng.randf_range(1.6, 2.4) * (1.0 - blob * 0.3)
+				crowns.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * size), at + Vector3(band_rng.randf_range(-0.4, 0.4), height + size * 0.35 + blob * 0.9, band_rng.randf_range(-0.4, 0.4))))
+				crown_colors.append(LEAF if band_rng.randf() < 0.6 else LEAF_DARK)
 	var trunk := CylinderMesh.new()
 	trunk.top_radius = 0.35
 	trunk.bottom_radius = 0.5

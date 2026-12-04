@@ -41,8 +41,8 @@ func stretch(from: Vector3, to: Vector3) -> void:
 		var up := (b - a) / length
 		var side := up.cross(Vector3.FORWARD if absf(up.dot(Vector3.FORWARD)) < 0.9 else Vector3.RIGHT).normalized()
 		# Local Y runs along the segment and is stretched to its length.
-		var basis := Basis(side, up * length, side.cross(up))
-		segment.global_transform = Transform3D(basis, (a + b) * 0.5)
+		var segment_basis := Basis(side, up * length, side.cross(up))
+		segment.global_transform = Transform3D(segment_basis, (a + b) * 0.5)
 
 
 static func _point(from: Vector3, to: Vector3, sag: float, t: float) -> Vector3:

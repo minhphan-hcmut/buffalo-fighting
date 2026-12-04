@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vr8s3exh6qyf"
-path="res://.godot/imported/buffalo_hero_Faction_Dong_BaseColor_2K.png-c21db98384e6b49d5d95e27d773030b6.ctex"
+path.s3tc="res://.godot/imported/buffalo_hero_Faction_Dong_BaseColor_2K.png-c21db98384e6b49d5d95e27d773030b6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f3bdc72cf3bddf9e9041a165399ee326"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/buffalo_hero/buffalo_hero_Faction_Dong_BaseColor_2K.png"
-dest_files=["res://.godot/imported/buffalo_hero_Faction_Dong_BaseColor_2K.png-c21db98384e6b49d5d95e27d773030b6.ctex"]
+dest_files=["res://.godot/imported/buffalo_hero_Faction_Dong_BaseColor_2K.png-c21db98384e6b49d5d95e27d773030b6.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

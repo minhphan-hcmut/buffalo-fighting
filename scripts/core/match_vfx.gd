@@ -232,7 +232,7 @@ func _warm_up_frame() -> void:
 		return
 	if warm_node == null:
 		_begin_warm_up()
-		warm_frames_left = GameBalance.get_int("vfx_warm_up_frames") / 2
+		warm_frames_left = floori(float(GameBalance.get_int("vfx_warm_up_frames")) / 2.0)
 		if warm_frames_left > 0:
 			return
 	if not warm_lit:
@@ -240,7 +240,7 @@ func _warm_up_frame() -> void:
 		# shader variants than an unlit one, and a real hit can come with or without a light.
 		warm_lit = true
 		_add_warm_light()
-		warm_frames_left = GameBalance.get_int("vfx_warm_up_frames") / 2
+		warm_frames_left = floori(float(GameBalance.get_int("vfx_warm_up_frames")) / 2.0)
 		if warm_frames_left > 0:
 			return
 	_warm_labels(false)
@@ -497,7 +497,7 @@ func _comfort_flash_scale() -> float:
 
 
 func _flash_light(at: Vector3, tint: Color, strength: float) -> OmniLight3D:
-	var idle := lights.get_children().filter(func(light: Node) -> bool: return float(light.get_meta("remaining")) <= 0.0)
+	var idle := lights.get_children().filter(func(candidate: Node) -> bool: return float(candidate.get_meta("remaining")) <= 0.0)
 	if idle.is_empty():
 		return null
 	var light: OmniLight3D = idle[0]
