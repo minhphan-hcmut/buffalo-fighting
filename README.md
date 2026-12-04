@@ -1,54 +1,116 @@
 # Chọi trâu: Đấu trường lễ hội
 
-Source game Godot nằm trực tiếp tại thư mục dự án này. Đây là game 3D low-poly với gameplay 2.5D trên mặt phẳng XZ, camera bám sau trâu, thấp qua vai phải (nghiêng 22 độ). Mở `project.godot` bằng Godot 4.7 (bản Standard) để chạy.
+Game 3D low-poly về hội chọi trâu Đồ Sơn: hai ông trâu đấu nhau bằng khí thế và sức, không có
+máu me. Chơi Solo với AI (Mùa hội 5 vòng, Đấu tự do, Sân tập) hoặc LAN 1v1. Phiên bản **1.0.0**,
+có tiếng Việt (mặc định) và tiếng Anh.
 
-**Chạy game lần đầu (người hoặc AI agent): xem [`HUONG_DAN_CHAY.md`](HUONG_DAN_CHAY.md).**
+## Chơi ngay (Windows, không cần cài gì)
 
-Phiên bản hiện tại: **1.0.0** (hiện ở góc menu và màn THỰC HIỆN). Có tiếng Việt (mặc định) và
-tiếng Anh, đổi ở Cài đặt → Điều khiển → Ngôn ngữ / Language.
+1. Tải `buffalo-fighting.exe` (khoảng 143 MB) ở trang
+   **[Releases](https://github.com/minhphan-hcmut/buffalo-fighting/releases/latest)**.
+2. Nhấp đúp để chạy. Nếu Windows báo *"Windows protected your PC"* (file chưa ký số), bấm
+   **More info → Run anyway**.
+3. Lần đầu vào trận có thể chờ vài giây ở màn **ĐANG VÀO SÂN** trong lúc card đồ họa chuẩn bị.
 
-## Điều khiển
+Cấu hình: Windows 10/11 64-bit, card đồ họa hỗ trợ OpenGL 3.3 (laptop văn phòng có card tích hợp
+vẫn chạy được; game tự chọn đồ họa Thấp ở lần chạy đầu).
 
-Phím mặc định dưới đây đổi được ở Cài đặt → Điều khiển (trừ `Esc`, `F12`); mọi gợi ý phím trong game
-đọc phím đang gán.
+**Mới chơi:** vào **Sân tập** trước để tập từng đòn, rồi chơi **Solo · Mùa hội**.
 
-- `W/A/S/D`: đi theo hướng camera; đi ngang và lùi có hệ số tốc độ riêng.
-- Chuột: xoay camera quanh trâu; thân trâu quay theo camera với giới hạn tốc độ.
-- Chuột trái: HORN; trong CLASH dùng để móc.
-- `Space`: DASH.
-- `G`: PARRY (gạt sừng).
-- Giữ chuột phải: GUARD; trong CLASH nhấn xuống để nhả khóa.
-- `Esc`: tạm dừng và thả chuột (LAN: gửi yêu cầu tạm dừng cho đối phương); click chuột trái để khóa chuột lại.
-- `F12`: chụp màn hình.
+Muốn chạy từ mã nguồn bằng Godot, hoặc gặp lỗi: xem [`HUONG_DAN_CHAY.md`](HUONG_DAN_CHAY.md).
 
-Trận dùng SPIRIT và STAMINA, không có HP/gore. Trận kết thúc bằng FLEE, TIME hoặc LOT. Solo có ba profile AI và cấu hình bùn theo level. Mỗi level đọc chỉ số từ `data/balance.json`, `data/levels.json` và `data/ai_profiles.json`.
+## Điều khiển (bàn phím + chuột)
 
-## Cấu trúc
+| Phím mặc định | Tác dụng |
+|---|---|
+| `W A S D` | Đi theo hướng camera |
+| Chuột | Xoay camera và hướng trâu |
+| Chuột trái | **Húc** |
+| `Space` | **Hổ lao** (lao tới) |
+| `G` | **Gạt sừng** (gạt đúng lúc thì được phản đòn) |
+| Giữ chuột phải | **Ghìm** (đỡ đòn) |
+| Khi khóa sừng | `W A S D` đẩy · chuột trái **Móc** · chuột phải **Nhả** |
+| `Esc` | Tạm dừng, mở Cài đặt; click chuột trái để khóa chuột lại |
+| `F12` | Chụp màn hình |
 
-Chi tiết từng file và luồng một trận: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Đổi phím ở **Cài đặt → Điều khiển** (trừ `Esc`, `F12`). Đổi ngôn ngữ ở **Cài đặt → Điều khiển →
+Ngôn ngữ / Language**.
+
+**Luật ngắn gọn:** hạ **khí thế** đối thủ về 0 để nó lui sới là thắng. Hết 90 giây thì bên khí thế
+cao hơn thắng; bằng nhau thì bốc thăm. Mọi đòn tốn **sức**, nghỉ thì hồi. Chi tiết ở **Cách chơi**
+trong menu.
+
+## Chơi LAN
+
+Hai máy Windows cùng mạng Wi-Fi/LAN, cùng bản game:
+
+1. Máy A: **LAN → Tạo phòng**. Phòng chờ hiện địa chỉ IPv4 của máy A (port 7777).
+2. Máy B: **LAN → Vào phòng**, nhập địa chỉ đó.
+3. Lần đầu Windows Firewall hỏi quyền: chọn cho phép ở mạng **Private**.
+
+## Ghi nguồn và khai báo AI
+
+- Tài nguyên bên ngoài (Kenney, Quaternius, Poly Haven, ...): màn **THỰC HIỆN** trong game và
+  [`docs/ASSET_CREDITS.csv`](docs/ASSET_CREDITS.csv).
+- Công cụ AI đã dùng: [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+- Thay đổi so với GDD v0.7 kèm lý do: [`docs/CHANGELOG_GDD.md`](docs/CHANGELOG_GDD.md).
+
+---
+
+## Dành cho người phát triển
+
+Engine: **Godot 4.7.2 Standard** (không dùng bản .NET), renderer GL Compatibility. Mở
+`project.godot`; scene chính `res://scenes/main_menu.tscn`. GDD chuẩn:
+[`docs/GDD_Choi_Trau_v0.7.md`](docs/GDD_Choi_Trau_v0.7.md).
+
+### Cấu trúc
+
+Chi tiết từng file, luồng một trận và "muốn sửa X thì mở đâu":
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 - `scenes/`: menu, lobby, arena và trâu.
 - `scripts/core/`: mô phỏng trận đấu (trâu, combat, khóa sừng, sân, input, mạng) và lớp trình bày
-  (chuyển động trâu, hiệu ứng, âm thanh, camera, đoạn kết, dựng sân và Phần Lễ).
+  chỉ đọc (chuyển động trâu, hiệu ứng, âm thanh, camera, đoạn kết, dựng sân và Phần Lễ).
 - `scripts/ai/`: FSM AI. `scripts/network/`: ENet Host/Join. `scripts/ui/`: menu, lobby, HUD, Phần Lễ.
-- `data/`: `balance.json` (luật chơi), `presentation.json` (hình, tiếng, HUD), `levels.json`,
-  `ai_profiles.json`, `ceremony.json`, `audio.json`, `credits.json` (màn THỰC HIỆN),
-  `lang/en.po` (bản dịch tiếng Anh).
-- `assets/characters/buffalo_hero/buffalo_hero.glb`: model gameplay hiện tại; nguồn tại `assets/blender/ancient_east_water_buffalo_HERO.blend`.
-- `assets/characters/buffalo/buffalo.glb`: model dự phòng; nguồn tại `assets/blender/buffalo.blend`.
-- `assets/audio/`: âm thanh gameplay; ZIP nguồn chỉ giữ local trong `assets/audio/source/` (không commit).
-- `assets/environment/`: model rào tre và vật liệu sân đất/cỏ dùng trong game.
-- `assets/blender/bamboo_fence.blend`: nguồn Geometry Nodes của hàng rào tre.
-- `assets/source/`: archive tải về giữ local (không commit ZIP); không được Godot import.
-- `tools/export_bamboo_fence.py`, `tools/import_sparse_grass.py`: chuyển nguồn asset thành tài nguyên game.
-- `production/qa/evidence/`: ảnh kiểm tra giao diện và môi trường trong game.
-- `references/`: ảnh tham khảo, bao gồm `water-buffalo-reference.jpg`.
-- `tools/godot-mcp/` và `addons/godot_mcp/`: Godot MCP.
-- `.mcp.json`: đăng ký MCP cho Godot và Blender.
+- `data/`: mọi con số chỉnh được. `balance.json` (luật chơi), `presentation.json` (hình, tiếng, HUD,
+  chuyển động trâu), `levels.json`, `ai_profiles.json`, `ceremony.json`, `audio.json`,
+  `credits.json` (màn THỰC HIỆN), `lang/en.po` (bản dịch tiếng Anh).
+- `assets/characters/buffalo_hero/buffalo_hero.glb`: model trâu trong game; nguồn
+  `assets/blender/ancient_east_water_buffalo_HERO.blend`. Game dựng bộ xương (chân, cổ, hông) lúc
+  chạy, nên model không cần rig.
+- `assets/characters/buffalo/buffalo.glb`: model dự phòng, game không load.
+- `assets/audio/`, `assets/environment/` (rào tre, cỏ, cây), `assets/textures/`, `assets/shaders/`.
+- `assets/source/`, `assets/blender/`: nguồn asset, Godot không import và không đóng gói.
+- `tests/`: test headless GDScript. `tools/`: chạy test, mô phỏng cân bằng, script Blender.
 
-## Tái tạo asset môi trường
+### Test
 
-Chạy từ thư mục repo, dùng Blender trong PATH (hoặc thay `blender` bằng đường dẫn bản cài):
+```sh
+bash tools/run_tests.sh                                        # toàn bộ, dòng cuối "N checks, 0 failed"
+godot --headless --path . --script res://tests/combat_test.gd  # chạy lẻ một test
+```
+
+Trên Windows chạy bằng Git Bash. Log từng test nằm ở `.godot/test-logs/`.
+
+### Build file exe
+
+Cần export templates Godot 4.7.2 (*Editor → Manage Export Templates*). Kết quả là một file exe đã gói
+mọi tài nguyên, nằm trong `build/` (không commit):
+
+```sh
+godot --headless --path . --export-release "Windows Desktop" build/windows/buffalo-fighting.exe
+```
+
+Build lại sau mọi thay đổi code rồi mới đăng bản mới lên Releases.
+
+### Thêm hoặc đổi chữ trên màn hình
+
+Chữ tiếng Việt trong code và `data/` là khóa dịch. Thêm cặp `msgid` (tiếng Việt) / `msgstr` (tiếng
+Anh) vào `data/lang/en.po`; `tests/language_test.gd` báo chuỗi nào còn thiếu bản dịch.
+
+### Tái tạo asset môi trường
+
+Chạy game không cần bước này. Chỉ dùng khi sửa nguồn rào tre hoặc cỏ (cần Blender trong PATH):
 
 ```sh
 blender --background --disable-autoexec assets/blender/bamboo_fence.blend \
@@ -57,35 +119,6 @@ blender --background --disable-autoexec --python tools/import_sparse_grass.py --
   --source assets/source/sparse_grass_4k.blend.zip --output assets/environment/sparse_grass
 ```
 
-ZIP sân cỏ gốc lớn hơn giới hạn file GitHub thông thường nên chỉ giữ local. Khi clone mới,
-đặt bản tải `sparse_grass_4k.blend.zip` vào `assets/source/` nếu cần tái tạo texture;
-chạy game không cần ZIP hoặc Blender vì tài nguyên đã chuyển đổi được commit đầy đủ.
-Không tự động ghi đè texture `.import`: các map sân cần `mipmaps/generate=true`
-để tránh nhiễu khi nhìn xa. Vật liệu lát theo không gian thế giới, một ô mỗi 4 m.
-Nguồn Blender/ZIP không bị thay đổi khi chạy script. Rào giữ va chạm và hai cổng cũ;
-sân dùng albedo/normal/roughness 2K, không dùng displacement hình học.
-
-## Chạy và kiểm tra
-
-Chạy `project.godot`, chọn SOLO hoặc LAN từ menu. Host LAN dùng port 7777; client nhập IPv4 của host.
-
-Các bài kiểm tra headless (import project, chạy mọi `tests/*_test.gd` và hai cặp test LAN hai tiến trình, in bảng PASS/FAIL, thoát 1 nếu có lỗi):
-
-```sh
-bash tools/run_tests.sh
-```
-
-Chạy lẻ một test: `godot --headless --path . --script res://tests/combat_test.gd`. Log từng test nằm ở `.godot/test-logs/`.
-
-Xuất bản Windows (cần cài export templates Godot 4.7.2 qua *Editor → Manage Export Templates*).
-Kết quả là một file exe duy nhất (đã gói tài nguyên, khoảng 143 MB) trong `build/` (không commit):
-
-```sh
-godot --headless --path . --export-release "Windows Desktop" build/windows/buffalo-fighting.exe
-```
-
-Thêm hoặc đổi chữ hiện trên màn hình: chữ tiếng Việt trong code/`data/` là khóa dịch. Thêm dòng
-`msgid` (tiếng Việt) / `msgstr` (tiếng Anh) vào `data/lang/en.po`; `tests/language_test.gd` báo
-chuỗi có dấu nào còn thiếu bản dịch.
-
-LAN vẫn cần kiểm tra hai instance trên hai máy cùng mạng để nghiệm thu ENet, đồng bộ kết quả và disconnect. Asset trâu chưa có rig; chuyển động hiện là procedural (giai đoạn A): lúc chạy, game dựng bộ xương cho model HERO (4 chân, cổ, hông). Chân bước chéo và nhấc móng, nhịp bước theo quãng đường thực tế (đi tới/lùi/ngang). Cổ nhìn về đối thủ, đi trước khi rẽ, cúi trước khi húc; hông trễ khi rẽ nên thân cong; cả hai chạy bằng lò xo có độ nảy (`anim_neck_*`, `anim_hips_*`). Có thể chỉnh `gait_stride_length`, `gait_step_reach`, `gait_hoof_lift` trong `data/presentation.json`. Khi clash, chân bước ngắn theo hướng dịch chuyển thực tế (tiến/lùi), đứng yên thì trụ chân; chỉnh bằng `clash_gait_stride_length`, `clash_gait_step_reach`, `clash_gait_hoof_lift`, không đổi lực đẩy. Chuyển tiếp vào khóa sừng dùng easing; tốc độ dịch chuyển cặp trâu tăng/giảm dần theo `clash_slide_acceleration`/`clash_slide_deceleration`, hãm trước khi đảo hướng và bỏ đà bị chặn ở hàng rào. Luật tính balance, stamina và kết quả clash không đổi. Motion húc sừng có ba pha lấy lực → thúc/hất → hồi thế; chỉnh biên độ bằng `horn_visual_windup`, `horn_visual_reach`, `horn_visual_dip_deg`, `horn_visual_toss_deg` (chỉ hình ảnh, không đổi hitbox hoặc thời gian đòn). Dash có nén thân, thúc lao và hồi thế ghìm đà bằng hình ảnh; chỉnh `dash_visual_reach`, `dash_visual_dip_deg`, `dash_visual_brake_pitch_deg`, không đổi vận tốc hoặc thời gian gameplay. Trên LAN, snapshot gửi kèm tiến độ đòn và client nội suy giữa hai snapshot; phần animation, nghi lễ tĩnh, audio và decor cần hoàn thiện tiếp.
+ZIP cỏ gốc (`sparse_grass_4k.blend.zip`) quá lớn cho GitHub nên chỉ giữ trên máy; đặt vào
+`assets/source/` nếu cần tái tạo. Không ghi đè file `.import` của texture sân: chúng cần
+`mipmaps/generate=true` để không nhiễu khi nhìn xa.
