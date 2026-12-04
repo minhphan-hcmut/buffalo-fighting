@@ -1,5 +1,7 @@
 extends SceneTree
 
+const AI_CONTROLLER := preload("res://scripts/ai/ai_controller.gd")
+
 var failures := 0
 
 
@@ -16,6 +18,12 @@ func check(condition: bool, description: String) -> void:
 
 
 func run() -> void:
+	var invalid_ai := AI_CONTROLLER.new() as Node
+	invalid_ai.profile = &"PROFILE_DOES_NOT_EXIST"
+	root.add_child(invalid_ai)
+	var easy_profile := DataFile.load_json("res://data/ai_profiles.json")["EASY"]
+	check(invalid_ai.profile == &"EASY" and invalid_ai.profile_data == easy_profile, "unknown AI profile warns and falls back to EASY data")
+	invalid_ai.free()
 	var arena := load("res://scenes/arena.tscn").instantiate() as MatchController
 	root.add_child(arena)
 	await process_frame

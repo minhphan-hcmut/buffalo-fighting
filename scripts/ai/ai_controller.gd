@@ -31,8 +31,15 @@ var drill_rest := 0.0
 
 func _ready() -> void:
 	var profiles := DataFile.load_json("res://data/ai_profiles.json")
-	if not profiles.is_empty():
-		profile_data = profiles.get(String(profile), profiles["EASY"])
+	var selected: Variant = profiles.get(String(profile))
+	if typeof(selected) != TYPE_DICTIONARY:
+		push_warning("AI profile '%s' is missing or invalid in res://data/ai_profiles.json; falling back to EASY" % profile)
+		profile = &"EASY"
+		selected = profiles.get("EASY", {})
+	if typeof(selected) == TYPE_DICTIONARY:
+		profile_data = selected
+	else:
+		push_error("Fallback AI profile 'EASY' is missing or invalid in res://data/ai_profiles.json")
 	var match_controller := get_parent() as MatchController
 	rng.seed = match_controller.match_seed if match_controller != null else 31
 
