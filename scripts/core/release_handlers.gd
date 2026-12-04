@@ -16,8 +16,8 @@ var _to: Array[Vector3] = []
 
 
 ## Places one handler per buffalo; call once both buffaloes are spawned.
-func setup(owner: MatchController) -> void:
-	controller = owner
+func setup(match_controller: MatchController) -> void:
+	controller = match_controller
 	name = "ReleaseHandlers"
 	var exit_x := GameBalance.get_number("arena_rx") + GameBalance.get_number("release_handler_exit_m", 3.0)
 	for actor: Buffalo in [controller.player, controller.opponent]:

@@ -350,7 +350,7 @@ static func _bake_crowd_villager(cheer: bool) -> ArrayMesh:
 	var source_vertices: PackedVector3Array = source[Mesh.ARRAY_VERTEX]
 	var bones := PackedInt32Array(source[Mesh.ARRAY_BONES])
 	var weights := PackedFloat32Array(source[Mesh.ARRAY_WEIGHTS])
-	var per_vertex := bones.size() / source_vertices.size()
+	var per_vertex := int(float(bones.size()) / float(source_vertices.size()))
 	for index in source_vertices.size():
 		var position := Vector3.ZERO
 		var normal := Vector3.ZERO

@@ -630,7 +630,7 @@ func _process(delta: float) -> void:
 	var second := int(controller.remaining_time)
 	if second != timer_second:
 		timer_second = second
-		_label(timer_label, "%02d:%02d" % [second / 60, second % 60])
+		_label(timer_label, "%02d:%02d" % [floori(float(second) / 60.0), second % 60])
 	_color(timer_label, TIMER_WARNING if controller.remaining_time <= GameBalance.get_number("ui_timer_warning_s") else ControlsDiagram.PAPER)
 	_visible(announcer_label, controller.announcer_active())
 	_update_center(delta)
@@ -705,15 +705,15 @@ func _update_center(delta: float) -> void:
 	else:
 		center_punch_time += elapsed
 	_label(center_label, text)
-	var scale := Vector2.ONE
+	var banner_scale := Vector2.ONE
 	var alpha := 1.0
 	if controller.phase == &"COUNTDOWN" or text == "VÀO TRẬN!":
 		font_size = GameBalance.get_int("ui_countdown_font_size")
-		scale = UiMotion.banner_scale(center_punch_time)
+		banner_scale = UiMotion.banner_scale(center_punch_time)
 		if text == "VÀO TRẬN!" and fight_banner_time > banner_hold:
 			alpha = 1.0 - (fight_banner_time - banner_hold) / banner_fade
-	if center_label.scale != scale:
-		center_label.scale = scale
+	if center_label.scale != banner_scale:
+		center_label.scale = banner_scale
 	_alpha(center_label, alpha)
 	HudText.set_size(center_label, "font_size", font_size)
 	_color(center_label, color)

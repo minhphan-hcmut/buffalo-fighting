@@ -151,8 +151,8 @@ func reset_motion() -> void:
 func sample_motion(delta: float) -> void:
 	if buffalo == null or delta <= 0.0:
 		return
-	var position := buffalo.global_position
-	var step := Vector3(position.x - _last_position.x, 0.0, position.z - _last_position.z)
+	var current_position := buffalo.global_position
+	var step := Vector3(current_position.x - _last_position.x, 0.0, current_position.z - _last_position.z)
 	if step.length() > TELEPORT_DISTANCE:
 		reset_motion()
 		return
@@ -168,7 +168,7 @@ func sample_motion(delta: float) -> void:
 	forward_speed = filtered_forward
 	var yaw := buffalo.global_rotation.y
 	turn_rate = lerpf(turn_rate, angle_difference(_last_yaw, yaw) / delta, filter)
-	_last_position = position
+	_last_position = current_position
 	_last_yaw = yaw
 
 

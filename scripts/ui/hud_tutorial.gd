@@ -99,10 +99,10 @@ func update(delta: float) -> bool:
 	if not enabled():
 		write_text.call(controls_text())
 		var duration := GameBalance.get_number("ui_controls_hint_s")
-		var fade := GameBalance.get_number("ui_controls_hint_fade_s")
+		var controls_fade := GameBalance.get_number("ui_controls_hint_fade_s")
 		hint_visible = controls_hint_time < duration
-		if hint_visible and controls_hint_time > duration - fade:
-			alpha = (duration - controls_hint_time) / fade
+		if hint_visible and controls_hint_time > duration - controls_fade:
+			alpha = (duration - controls_hint_time) / controls_fade
 		_alpha(alpha)
 		return hint_visible
 	queue_hint(1)

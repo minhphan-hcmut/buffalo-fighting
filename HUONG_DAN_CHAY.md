@@ -6,7 +6,8 @@ file này và bảo "làm theo mục Dành cho AI agent".
 
 ## 0. Cách nhanh nhất: chạy file `.exe` (Windows)
 
-1. Lấy file `buffalo-fighting.exe` (khoảng 143 MB, một file duy nhất, đã gói sẵn mọi tài nguyên).
+1. Tải file `buffalo-fighting.exe` (khoảng 143 MB, một file duy nhất, đã gói sẵn mọi tài nguyên) ở
+   <https://github.com/minhphan-hcmut/buffalo-fighting/releases/latest>.
 2. Nhấp đúp để chạy. Windows SmartScreen có thể báo "Windows protected your PC" vì file chưa ký
    số: bấm **More info → Run anyway**.
 3. Lần đầu vào trận có thể chờ vài giây ở màn **ĐANG VÀO SÂN** trong lúc card đồ họa chuẩn bị shader.

@@ -87,9 +87,9 @@ static func use_natural_skin(root: Node) -> void:
 	for surface in body.mesh.get_surface_count():
 		var material := body.get_active_material(surface) as BaseMaterial3D
 		if material != null and material.resource_name.begins_with("SKIN"):
-			var hide := natural.duplicate() as BaseMaterial3D
-			hide.resource_name = "SKIN_01_Natural"
-			body.set_surface_override_material(surface, hide)
+			var natural_material := natural.duplicate() as BaseMaterial3D
+			natural_material.resource_name = "SKIN_01_Natural"
+			body.set_surface_override_material(surface, natural_material)
 
 
 ## Adds the team rim (GDD 5.1: red side bright, blue side dark) to every surface of the

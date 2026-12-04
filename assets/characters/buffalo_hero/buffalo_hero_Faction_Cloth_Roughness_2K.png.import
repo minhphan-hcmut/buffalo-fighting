@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://27v4v1b8gmkt"
-path="res://.godot/imported/buffalo_hero_Faction_Cloth_Roughness_2K.png-e9bb6ca891b33a0838e120c14c9add5b.ctex"
+path.s3tc="res://.godot/imported/buffalo_hero_Faction_Cloth_Roughness_2K.png-e9bb6ca891b33a0838e120c14c9add5b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3f334d96101ee1d36c703f4477ec9ac6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/characters/buffalo_hero/buffalo_hero_Faction_Cloth_Roughness_2K.png"
-dest_files=["res://.godot/imported/buffalo_hero_Faction_Cloth_Roughness_2K.png-e9bb6ca891b33a0838e120c14c9add5b.ctex"]
+dest_files=["res://.godot/imported/buffalo_hero_Faction_Cloth_Roughness_2K.png-e9bb6ca891b33a0838e120c14c9add5b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

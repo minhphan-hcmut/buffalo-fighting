@@ -221,6 +221,45 @@ msgstr "Pinned to the fence: hits harder\nParry on time → counter"
 msgid "GIỮ SỨC"
 msgstr "SAVE STAMINA"
 
+msgid "FLEE · KHÍ THẾ về 0\nHẾT GIỜ · nhiều KHÍ THẾ thắng\nHÒA / CÙNG HẾT · bốc thăm\nKhí thế không hồi"
+msgstr "FLEE · SPIRIT at 0\nTIME · higher SPIRIT wins\nTIE / BOTH FLEE · draw lots\nSPIRIT does not recover"
+
+msgid "ĐÒN / GHÌM · tiêu hao SỨC\nNGHỈ · hồi SỨC"
+msgstr "ATTACKS / GUARD · use STAMINA\nREST · recover STAMINA"
+
+msgid "BỊ ÉP SÁT RÀO · đòn mạnh hơn\nGẠT SỪNG ĐÚNG LÚC\n→ PHẢN ĐÒN"
+msgstr "PRESSED TO FENCE · hits harder\nPARRY AT THE RIGHT TIME\n→ COUNTER"
+
+msgid "HẾT GIỜ"
+msgstr "TIME"
+
+msgid "HÒA / CÙNG HẾT"
+msgstr "TIE / BOTH FLEE"
+
+msgid "SÁT RÀO"
+msgstr "PRESSED TO FENCE"
+
+msgid "GẠT SỪNG ĐÚNG LÚC"
+msgstr "PARRY AT THE RIGHT TIME"
+
+msgid "PHẢN ĐÒN"
+msgstr "COUNTER"
+
+msgid "SỨC"
+msgstr "STAMINA"
+
+msgid "MỤC LỤC"
+msgstr "CONTENTS"
+
+msgid "HẾT SỨC → KHÔNG THỂ GHÌM"
+msgstr "NO STAMINA → CANNOT GUARD"
+
+msgid "HỘI ĐỒ SƠN"
+msgstr "ĐỒ SƠN FESTIVAL"
+
+msgid "PHẦN LỄ · PHẦN HỘI"
+msgstr "RITUALS · FESTIVAL"
+
 msgid "Ghìm"
 msgstr "Guard"
 
