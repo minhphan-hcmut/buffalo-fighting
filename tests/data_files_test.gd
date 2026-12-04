@@ -19,6 +19,20 @@ func check(condition: bool, description: String) -> void:
 
 
 func run() -> void:
+	var malformed_path := "user://data_file_invalid_test.json"
+	var malformed_file := FileAccess.open(malformed_path, FileAccess.WRITE)
+	malformed_file.store_string("{ invalid json")
+	malformed_file.close()
+	check(DataFile.load_json(malformed_path).is_empty(), "invalid JSON is rejected")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(malformed_path))
+	check(not DataFile.validate_object({"opponent_number": 12}, "test level", {
+		"opponent_number": TYPE_STRING,
+		"mud_zones": TYPE_ARRAY,
+	}), "required fields and types are validated")
+	check(DataFile.validate_object({"opponent_number": "09", "mud_zones": []}, "test level", {
+		"opponent_number": TYPE_STRING,
+		"mud_zones": TYPE_ARRAY,
+	}), "valid required fields pass validation")
 	var gameplay := DataFile.load_json(GameBalance.PATH)
 	var presentation := DataFile.load_json(GameBalance.PRESENTATION_PATH)
 	check(not gameplay.is_empty(), "balance.json loads")

@@ -67,6 +67,10 @@ func _ready() -> void:
 		level_id = &"L01"
 	MatchInput.configure()
 	var level := _level_config()
+	if not _valid_level_config(level):
+		push_error("Match startup stopped because level '%s' has invalid configuration" % level_id)
+		set_physics_process(false)
+		return
 	mud_zones.assign(level.get("mud_zones", []))
 	ArenaBuilder.build(self, mud_zones)
 	var spawn_x := GameBalance.get_number("buffalo_spawn_offset_x", 10.0)
@@ -222,10 +226,25 @@ func _level_config() -> Dictionary:
 	if levels.is_empty():
 		return {}
 	if not training.is_empty():
-		var level: Dictionary = levels.LAN01.duplicate(true)
+		if not levels.get("LAN01", {}) is Dictionary:
+			push_error("Missing required level 'LAN01' in res://data/levels.json")
+			return {}
+		var level: Dictionary = levels["LAN01"].duplicate(true)
 		level.ai_profile = training.ai_profile
 		return level
-	return levels.get(String(level_id), levels["L01"])
+	var key := String(level_id) if levels.has(String(level_id)) else "L01"
+	if not levels.get(key, null) is Dictionary:
+		push_error("Missing or invalid level '%s' in res://data/levels.json" % key)
+		return {}
+	return levels[key]
+
+
+func _valid_level_config(level: Dictionary) -> bool:
+	return DataFile.validate_object(level, "level '%s' in res://data/levels.json" % level_id, {
+		"opponent_number": TYPE_STRING,
+		"opponent_giap": TYPE_STRING,
+		"mud_zones": TYPE_ARRAY,
+	})
 
 
 func start_countdown() -> void:
