@@ -99,7 +99,7 @@ từng vấn đề thay vì sửa gấp trước hạn nộp.
 | 2 | Game hơi ngắn | P3 | Nhẹ | **Giữ nguyên.** Một lượt Solo khoảng 8 phút, nằm trong khoảng 5–10 phút GDD đặt ra; P3 là người đi xa nhất và vẫn chưa qua vòng 5 | Không cần |
 | 3 | Model trâu và đồ họa chưa thật tinh xảo | P2, P4 | Nhẹ | **Chưa sửa.** Phong cách low-poly là chủ đích của GDD; có thể nâng chất lượng model trong bản sau | Không cần |
 | 4 | Tiếng va chạm chưa hay | P5 | Nhẹ | **Chưa sửa.** Ghi vào danh sách thay tiếng va chạm bằng mẫu âm chất lượng cao hơn | Không cần |
-| 5 | Đánh trượt chưa tạo cơ hội phản công rõ ràng (Q1: 4/5 người trả lời "không") | Q1 | Vừa | **Giữ nguyên (chủ ý thiết kế).** Cơ hội phản công rõ ràng được dành cho *gạt sừng* (`G`) đúng lúc; đánh trượt chỉ chịu thời gian hồi bình thường, để người chơi phải chủ động đọc đòn thay vì đứng chờ đối thủ hụt | Không cần (không đổi) |
+| 5 | Đánh trượt chưa tạo cơ hội phản công rõ ràng (Q1: 4/5 người trả lời "không") | Q1 | Vừa | **Giữ nguyên (chủ ý thiết kế).** Húc hụt đã chịu thời gian hồi 0,40 s (gấp đôi khi trúng) để đối thủ trừng phạt, nhưng nhóm cố ý không thêm tín hiệu riêng: phản công rõ ràng (choáng, phản đòn × 1,3) dành cho *gạt sừng* (`G`), để người chơi chủ động đọc đòn thay vì đứng chờ đối thủ hụt | Không cần (không đổi) |
 | 6 | Muốn có bảng xếp hạng online | P3 | Nhẹ | **Không làm.** Rank và tài khoản thuộc mục OUT của GDD §6.3 | Không cần |
 | 7 | 2/5 người phải hỏi luật | Quan sát | Vừa | **Đã xử lý một phần:** README thêm mục *Chơi ngay* với luật ngắn và gợi ý vào Sân tập trước (PR #13) | Không cần |
 
